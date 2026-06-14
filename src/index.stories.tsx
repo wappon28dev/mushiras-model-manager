@@ -6,9 +6,8 @@ const meta: Meta = {
 };
 
 export default meta;
-type Story = StoryObj;
 
-export const Primary: Story = {
+export const Primary: StoryObj = {
   args: {
     name: "John Doe",
   },

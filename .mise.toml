@@ -12,6 +12,9 @@ node = "lts"
 CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV = false
 CLOUDFLARE_INCLUDE_PROCESS_ENV = true
 
+# https://github.com/oven-sh/bun/issues/27382
+# codesign --force --sign - ./node_modules/esbuild/bin/esbuild
+
 [tasks.setup]
 run = [
   "cp ./.vscode/settings.example.json ./.vscode/settings.json",

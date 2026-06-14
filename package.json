@@ -5,6 +5,7 @@
   "private": true,
   "module": "index.ts",
   "scripts": {
+    "prepare": "panda codegen",
     "dev": "vite",
     "build": "vite build",
     "storybook": "storybook dev -p 6006 --no-open",
@@ -21,25 +22,19 @@
     "typescript": "^5"
   },
   "dependencies": {
-    "@hono/arktype-validator": "^2.0.1",
-    "@hono/standard-validator": "^0.2.2",
-    "@microsoft/kiota-authentication-azure": "^1.0.0-preview.100",
-    "@microsoft/msgraph-sdk": "^1.0.0-preview.82",
-    "@notionhq/client": "^5.20.0",
-    "@paralleldrive/cuid2": "^3.3.0",
     "@praha/byethrow": "^0.10.1",
     "@scalar/hono-api-reference": "^0.10.5",
     "arkenv": "^0.11.0",
     "arkregex": "^0.0.5",
     "arktype": "^2.2.0",
-    "auth0": "^5.5.0",
     "deep-freeze": "^0.0.1",
-    "hono": "^4.12.10",
     "immer": "^11.1.4",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "temporal-polyfill": "^0.3.2",
-    "ts-pattern": "^5.9.0"
+    "ts-pattern": "^5.9.0",
+    "unplugin-auto-import": "^21.0.0",
+    "vite-tsconfig-paths": "^6.1.1"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^8.0.0",
@@ -50,6 +45,7 @@
     "@microsoft/microsoft-graph-types": "^2.43.1",
     "@microsoft/msgraph-sdk-sites": "^1.0.0-preview.82",
     "@microsoft/msgraph-sdk-users": "^1.0.0-preview.82",
+    "@pandacss/dev": "^1.11.3",
     "@rolldown/plugin-babel": "^0.2.3",
     "@storybook/addon-a11y": "^10.3.6",
     "@storybook/addon-docs": "^10.3.6",
@@ -80,6 +76,7 @@
     "storybook": "^10.3.6",
     "ts-extras": "^0.19.0",
     "type-fest": "^5.5.0",
+    "unplugin-icons": "^23.0.1",
     "vite": "^8.0.16",
     "vitest": "^4.1.6",
     "wrangler": "^4.80.0"

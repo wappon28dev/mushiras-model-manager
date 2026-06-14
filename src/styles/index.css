@@ -1,0 +1,15 @@
+@layer reset, base, tokens, recipes, utilities;
+
+::view-transition-group(root) {
+  animation-duration: 125ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root) {
+    animation-duration: 0ms;
+  }
+}
+
+* {
+  text-box-trim: trim-both;
+}

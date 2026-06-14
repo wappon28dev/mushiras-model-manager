@@ -154,3 +154,8 @@ src/generated/
 prisma/temp/
 
 .env.dev
+
+## auto-import
+/auto-imports.d.ts
+
+/public/models
