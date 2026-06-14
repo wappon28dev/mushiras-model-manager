@@ -1,0 +1,30 @@
+{
+  "extends": "@tsconfig/strictest/tsconfig.json",
+  "compilerOptions": {
+    "target": "ESNext",
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    "lib": ["ESNext", "DOM"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "paths": {
+      "@/*": ["./src/*"],
+      "~/*": ["./public/*"],
+      "panda/*": ["./panda/*"],
+      "package": ["./package.json"]
+    },
+    "types": [
+      "./worker-configuration.d.ts"
+    ],
+    "strictPropertyInitialization": false,
+    // NOTE: ESLint がいるので不要 – `_` から始まる変数を許可したい
+    "noUnusedLocals": false,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true
+  },
+  "exclude": [
+    "node_modules",
+    "./build/",
+    "./dist/"
+  ]
+}

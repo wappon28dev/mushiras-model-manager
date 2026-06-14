@@ -1,0 +1,6 @@
+pre-commit:
+  jobs:
+    - name: Check
+      run: mise exec-dev -- nr check
+    - name: Generate docs
+      run: mise gen-docs

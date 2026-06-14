@@ -1,0 +1,12 @@
+name = "@wappon28dev/mushiras-model-manager"
+compatibility_date = "2026-04-15"
+main = "src/index.ts"
+assets = { directory = "public/" }
+compatibility_flags = [
+  # Auth0 SDK, Sentry が Node.js 依存
+  "nodejs_compat"
+]
+# minify = true
+
+[observability]
+enabled = true

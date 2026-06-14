@@ -1,0 +1,37 @@
+{
+  "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
+  "version": "0.2",
+  "ignorePaths": [
+    "node_modules",
+    "/package.json"
+  ],
+  "words": [
+    "antfu",
+    "arkenv",
+    "arkregex",
+    "arktype",
+    "bunx",
+    "byethrow",
+    "cfworker",
+    "cloudflare",
+    "consts",
+    "dotenvx",
+    "entra",
+    "healthz",
+    "jitless",
+    "kiota",
+    "lefthook",
+    "masl",
+    "miniflare",
+    "msal",
+    "msgraph",
+    "mushiras",
+    "notionhq",
+    "paralleldrive",
+    "praha",
+    "projectmeta",
+    "typefest",
+    "Unbrand",
+    "webcomponent"
+  ]
+}
