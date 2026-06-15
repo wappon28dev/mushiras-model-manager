@@ -113,7 +113,7 @@ type OutputObject = {
   [key: string]: {
     value: {
       base: string;
-      _osDark: string;
+      // _osDark: string;
     };
   };
 };
@@ -123,12 +123,12 @@ function generateSemanticTokens(input: typeof semanticTonePair): OutputObject {
 
   for (const [key, { palette, tone }] of Object.entries(input)) {
     const name = palettePair[palette];
-    const [light, dark] = tone;
+    const [light, _] = tone;
 
     output[`mrz-${key}`] = {
       value: {
         base: `{colors.m3-${name}.${light}}`,
-        _osDark: `{colors.m3-${name}.${dark}}`,
+        // _osDark: `{colors.m3-${name}.${dark}}`,
       },
     };
   }

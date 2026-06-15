@@ -25,6 +25,12 @@
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true
   },
+  "include": [
+    "src/**/*",
+    ".storybook/**/*",
+    "worker-configuration.d.ts",
+    "auto-imports.d.ts"
+  ],
   "exclude": [
     "node_modules",
     "./build/",

@@ -58,3 +58,57 @@ export function fetchResultWithError<S extends object, E extends object>(
     }),
   );
 }
+
+export function fetchResultWithProgress<S extends object>(
+  input: string | URL | Request,
+  init?: RequestInit & { onProgress?: (loaded: number, total: number) => void },
+): RequestResult<S> {
+  const { onProgress, ...fetchOptions } = init || {};
+  return R.pipe(
+    fetchSafe(input, fetchOptions),
+    R.andThen((res) => {
+      if (!res.ok) {
+        console.error(res);
+        return R.fail({ name: "RESPONSE_ERROR", error: new Error("Response error occurred", { cause: res }) });
+      }
+      return R.succeed(res);
+    }),
+    R.andThen((res) => R.try({
+      try: async () => {
+        const reader = res.body?.getReader();
+        if (!reader) {
+          return res.json() as Promise<S>;
+        }
+        const contentLengthStr = res.headers.get("content-length");
+        const total = contentLengthStr !== null ? Number.parseInt(contentLengthStr, 10) : 0;
+        let loaded = 0;
+        const chunks: Uint8Array[] = [];
+
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) {
+            break;
+          }
+          chunks.push(value);
+          loaded += value.length;
+          if (onProgress) {
+            onProgress(loaded, total);
+          }
+        }
+
+        const allChunks = new Uint8Array(loaded);
+        let offset = 0;
+        for (const chunk of chunks) {
+          allChunks.set(chunk, offset);
+          offset += chunk.length;
+        }
+
+        const text = new TextDecoder("utf-8").decode(allChunks);
+        return JSON.parse(text) as S;
+      },
+      catch: (e) => {
+        throw new Error("Failed to read stream or parse JSON response", { cause: e });
+      },
+    })),
+  );
+}

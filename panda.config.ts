@@ -1,7 +1,7 @@
 import type { Preset, Tokens } from "@pandacss/dev";
 import { defineConfig, definePreset } from "@pandacss/dev";
 import pandaPreset from "@pandacss/preset-panda";
-import { colorSemanticTokens, colorTokens } from "@/styles/colors";
+import { colorSemanticTokens, colorTokens } from "./src/styles/colors";
 import { globalCss } from "./src/styles/global";
 
 function getDefaultPresetWithoutColor(): Preset {
