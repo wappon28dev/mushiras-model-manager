@@ -1,6 +1,19 @@
-import { defineMain } from "@storybook/web-components-vite/node";
+import type { StorybookConfig } from "@storybook/react-vite";
 
-export default defineMain({
+const config: StorybookConfig = {
   stories: ["../src/**/*.stories.@(ts|tsx|js|jsx)"],
-  framework: "@storybook/react-vite",
-});
+  framework: {
+    name: "@storybook/react-vite",
+    options: {},
+  },
+  addons: [
+    "@storybook/addon-docs",
+    "@storybook/addon-a11y",
+    "@storybook/addon-onboarding",
+    "@storybook/addon-vitest",
+  ],
+  docs: {
+  },
+};
+
+export default config;

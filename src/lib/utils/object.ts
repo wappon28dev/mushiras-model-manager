@@ -10,3 +10,9 @@ export function maybeDeepFreeze<T>(value: T): T {
   }
   return value;
 }
+
+export async function waitMs(ms: number): Promise<void> {
+  await new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
+}

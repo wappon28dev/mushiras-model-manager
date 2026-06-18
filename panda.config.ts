@@ -3,6 +3,8 @@ import { defineConfig, definePreset } from "@pandacss/dev";
 import pandaPreset from "@pandacss/preset-panda";
 import { colorSemanticTokens, colorTokens } from "./src/styles/colors";
 import { globalCss } from "./src/styles/global";
+import { mrzButton } from "./src/components/ui/Button.style";
+import { mrzProgressBar } from "./src/components/ui/ProgressBar.style";
 
 function getDefaultPresetWithoutColor(): Preset {
   const { colors, ...rest } = pandaPreset.theme.tokens;
@@ -50,8 +52,17 @@ const preset = definePreset({
         "0%": { opacity: "1" },
         "100%": { opacity: "0" },
       },
+      indeterminate: {
+        "0%": { transform: "translateX(-100%)", animationTimingFunction: "ease-in-out" },
+        "15%": { transform: "translateX(-100%)", animationTimingFunction: "ease-in-out" },
+        "66.66%": { transform: "translateX(200%)", animationTimingFunction: "step-end" },
+        "66.67%": { transform: "translateX(-100%)", animationTimingFunction: "ease-in-out" },
+        "100%": { transform: "translateX(200%)" },
+      },
     },
     recipes: {
+      mrzButton,
+      mrzProgressBar,
     },
   },
 });
